@@ -1,16 +1,9 @@
+# Node
+node_modules/
+
 # Gradle
 .gradle/
 build/
 
 # IntelliJ
 .idea/
-*.iml
-
-# Node
-node_modules/
-
-# OS
-.DS_Store
-
-# Logs
-*.log

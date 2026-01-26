@@ -4,9 +4,9 @@
   "required": ["token"],
   "properties": {
     "token": {
-      "type": "string"
+      "type": "string",
+      "minLength": 1
     }
-  },
-  "additionalProperties": false
+  }
 }
 
