@@ -1,64 +1,110 @@
 # QA Backend API — Auth Tests
 
-Projeto focado em testes automatizados de API com autenticação,
-simulando cenários reais de mercado em um contexto de QA Backend.
+Projeto focado em **testes automatizados de API com autenticação**, utilizando uma **Fake API local** para simular **cenários reais de mercado** no contexto de **QA Backend**.
 
-O objetivo é validar não apenas status HTTP, mas também contratos,
-payloads e fluxo completo de autenticação.
+Este projeto representa a **Fase 1** de uma trilha de estudos em testes de API.
 
 ---
 
 ## 🎯 Objetivo do Projeto
 
-- Testar autenticação via token (Bearer)
-- Validar status HTTP e respostas JSON
-- Garantir contrato de API com JSON Schema
-- Cobrir cenários positivos e negativos
-- Organizar testes por domínio (auth)
+- Testar autenticação via **Bearer Token**
+- Validar **status HTTP** (`200`, `401`, `403`)
+- Validar **respostas JSON**
+- Cobrir cenários **positivos e negativos**
+- Validar **contrato da API** com **JSON Schema**
+- Organizar testes por domínio (`auth`)
 
 ---
 
 ## 🧪 Tipos de Testes Implementados
 
-- ✅ Testes de autenticação (login com sucesso)
-- ❌ Testes de erro (credenciais inválidas)
-- 📄 Teste de contrato (JSON Schema)
-- 🔐 Validação de token no response
+- ✅ Login com credenciais válidas (`POST /login`)
+- ❌ Login com credenciais inválidas
+- 🔐 Validação do token retornado na autenticação
+- 🚫 Validação de acesso não autorizado
+- 📜 Validação de contrato da resposta usando **JSON Schema**
 
 ---
 
 ## 🧰 Stack Utilizada
 
-- Kotlin
-- Rest Assured
-- JUnit 5
-- Gradle
-- Git
+- Kotlin  
+- Rest Assured  
+- JUnit 5  
+- Gradle  
+- Git  
 
 ---
 
-## 🔗 API de Referência
+## ▶️ Como executar o projeto
 
-- https://reqres.in
+### 1️⃣ Subir a Fake API
 
----
-
-## ▶️ Como executar os testes
+Em um terminal:
 
 ```bash
+cd fake-api
+node server.js
+
+---
+
+
+### A Fake API será iniciada em:
+
+http://localhost:3000
+
+## 2️⃣ Executar os testes automatizados 
+
+Em outro terminal, na raiz do projeto:
+
 ./gradlew clean test
 
 ---
+## 🧱 Fake API
 
-##   📁 Estrutura do Projeto  
+O projeto utiliza uma (Fake API local) para simular um serviço real de autenticação, permitindo:
 
-src/
- └── test/
-     ├── kotlin/
-     │   └── api/auth/
-     │       ├── LoginTest.kt
-     │       └── AuthContractTest.kt
-     └── resources/
-         └── contracts/
-             └── auth.schema.json
+-Isolamento dos testes
+-Execução offline
+-Controle total dos cenários de sucesso e erro
+-Maior confiabilidade e reprodutibilidade dos testes
 
+## 📜 Contrato de API
+
+O endpoint de autenticação possui (validação de contrato) utilizando (JSON Schema), garantindo que:
+
+-O campo (token) exista na resposta
+-O tipo dos dados seja respeitado
+-Alterações indevidas na API quebrem o build automaticamente
+
+## 📁 Estrutura do Projeto
+
+src/test/kotlin/
+└── api
+    └── auth
+        ├── LoginTest.kt
+        └── AuthContractTest.kt
+
+src/test/resources/
+└── contracts
+    └── auth.schema.json
+
+fake-api/
+└── server.js
+
+## 🔗 API de Referência
+
+Este projeto utiliza como referência conceitual a API pública ReqRes:
+https://reqres.in
+
+Endpoints usados como base de estudo:
+
+-POST /login
+-GET /users
+-GET /users/{id}
+
+👤 Autor
+
+Diógenes J. de Santana
+QA Backend | Testes de API | Automação
